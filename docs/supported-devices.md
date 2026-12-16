@@ -14,7 +14,8 @@ The list comes from the [OpenRazer](https://openrazer.github.io/) project, the
 Linux driver for Razer devices. A weekly job compares it with OpenRazer, and new
 devices arrive with the next razertray release. The full list is in
 [`src/device_map.rs`](../src/device_map.rs). Search it for your model, or for the
-`pid` that `razertray.exe --once` shows.
+`pid` that `razertray.exe --once` shows. A few newer mice that OpenRazer does not
+support yet are in [`src/device_support.rs`](../src/device_support.rs).
 
 ## Devices that are not in the list
 

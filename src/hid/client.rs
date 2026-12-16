@@ -1,7 +1,8 @@
 //! Reads battery level and charging state from every connected Razer device.
 
 use crate::config::PidCache;
-use crate::device_map::{self, DeviceSupport};
+use crate::device_map::DeviceSupport;
+use crate::device_support;
 use crate::hid::protocol::{Command, FEATURE_REPORT_LENGTH, REPORT_LENGTH, RazerReport, Status};
 use crate::hid::scanner::{DiscoveredDevice, scan_devices};
 use crate::model::{BatteryState, Percent, PollFailure, PollResult};
@@ -54,7 +55,7 @@ fn query_device(
     device: &DiscoveredDevice,
     pid_cache: &mut PidCache,
 ) -> Result<BatteryState> {
-    let known = device_map::known_device_support(device.pid);
+    let known = device_support::lookup(device.pid);
     let mut first_error = None;
     for path in &device.paths {
         match query_collection(api, device, path, known, pid_cache) {

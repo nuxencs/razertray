@@ -9,6 +9,7 @@ const APP_ID: &str = "razertray";
 mod app;
 mod config;
 mod device_map;
+mod device_support;
 mod hid;
 mod logging;
 mod model;
