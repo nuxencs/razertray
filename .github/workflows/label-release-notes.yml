@@ -1,7 +1,8 @@
 name: label-release-notes
 
 on:
-  pull_request_target:
+  # GitHub blocks pull_request_target in public repositories by default.
+  pull_request:
     types:
       - opened
       - edited
@@ -15,6 +16,8 @@ permissions:
 
 jobs:
   label:
+    # A fork PR gets a read-only token, so its labels are set by hand.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Sync release note labels
