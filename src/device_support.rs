@@ -26,6 +26,26 @@ const EXTRA_DEVICE_SUPPORT: &[DeviceSupport] = &[
         symbol: "USB_DEVICE_ID_RAZER_BASILISK_V4_PRO_WIRELESS",
         name: "Razer Basilisk V4 Pro Wireless",
     },
+    // Values from xzeldon/razer-battery-report, tested there by the reporter of
+    // razertray issue #28. OpenRazer PR: openrazer/openrazer#2904.
+    DeviceSupport {
+        pid: 0x00E7,
+        transaction_id: 0x1F,
+        supports_charging_status: true,
+        interface_number: 0,
+        response_wait_us: 31_000,
+        symbol: "USB_DEVICE_ID_RAZER_NAGA_V3_PRO_WIRED",
+        name: "Razer Naga V3 Pro Wired",
+    },
+    DeviceSupport {
+        pid: 0x00E8,
+        transaction_id: 0x1F,
+        supports_charging_status: true,
+        interface_number: 3,
+        response_wait_us: 99_900,
+        symbol: "USB_DEVICE_ID_RAZER_NAGA_V3_PRO_WIRELESS",
+        name: "Razer Naga V3 Pro Wireless",
+    },
 ];
 
 /// Returns the known settings for `pid`, or `None` for an unknown device.
