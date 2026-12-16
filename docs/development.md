@@ -58,6 +58,11 @@ rustfmt src/device_map.rs
 The `update-device-map` workflow does this every week and opens a pull request
 when the list changes.
 
+Mice that OpenRazer does not support yet go into `EXTRA_DEVICE_SUPPORT` in
+`src/device_support.rs`, with a link to the source of their values. When
+OpenRazer adds such a mouse, the generated row takes priority. Remove the extra
+entry then.
+
 ## Icon image in the docs
 
 `docs/assets/tray-icons.svg` is drawn from the real icon pixels. A test fails
