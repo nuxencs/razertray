@@ -22,8 +22,9 @@ razertray also tries every other Razer device that it finds, for example a
 newer mouse or some wireless keyboards. If the device answers like a Razer
 mouse, it appears under the name that Windows reports for it.
 
-To talk to an unknown device, razertray tries the possible settings one after
-the other, and remembers the one that works in
+To talk to an unknown device, razertray tries the possible settings and each
+connection that Windows shows for the device, one after the other. It remembers
+the settings that work in
 [`pid_cache.toml`](configuration.md#other-files-in-the-folder). The first
 reading of an unknown device can therefore take a few seconds longer.
 
