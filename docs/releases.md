@@ -28,6 +28,10 @@ The `label-release-notes` workflow auto-labels PRs from conventional prefixes:
 
 Release-prep PRs matching `chore: release vX.Y.Z` also get `skip-changelog`.
 
+The workflow does not run for PRs from forks, because their token is read-only.
+Add the label to such a PR by hand before you merge it. On the weekly device
+map PR, the workflow waits for approval together with `pr-build`.
+
 ## Release workflows
 
 - Tag releases use `gh release create --generate-notes`
