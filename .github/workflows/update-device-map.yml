@@ -6,7 +6,6 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: write
   contents: write
   pull-requests: write
 
@@ -125,6 +124,3 @@ jobs:
           else
             gh pr create --base "$base" --head "$branch" --title "$title" --body-file /tmp/pr-body.md
           fi
-
-          # A push with GITHUB_TOKEN starts no pull_request runs, so start the PR checks here.
-          gh workflow run pr-build.yml --ref "$branch"
